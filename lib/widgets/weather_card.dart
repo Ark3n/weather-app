@@ -44,8 +44,15 @@ class _WeatherCardState extends State<WeatherCard>
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(widget.weatherModel.cityName),
-              Text('${widget.weatherModel.temperature} C'),
+              SizedBox(height: 30),
+              Text(
+                widget.weatherModel.cityName,
+                style: TextStyle(fontSize: 26),
+              ),
+              Text(
+                '${widget.weatherModel.temperature.toInt()} C',
+                style: TextStyle(fontSize: 24),
+              ),
               Image.network(
                 'https://openweathermap.org/img/wn/${widget.weatherModel.icon}@2x.png',
               ),
@@ -54,7 +61,7 @@ class _WeatherCardState extends State<WeatherCard>
               Text('wing speed ${widget.weatherModel.windSpeed}'),
 
               SizedBox(height: 20),
-              Text('Forecast for 3 days'),
+              Text('Forecast for 5 days'),
               SizedBox(height: 10),
               SizedBox(
                 height: 180,
@@ -64,8 +71,8 @@ class _WeatherCardState extends State<WeatherCard>
                   itemBuilder: (context, index) {
                     final day = provider.forecast[index];
                     return Container(
-                      margin: EdgeInsets.all(8),
-                      padding: EdgeInsets.all(12),
+                      margin: EdgeInsets.symmetric(vertical: 8, horizontal: 4),
+                      padding: EdgeInsets.all(8),
                       color: Colors.white,
                       child: Column(
                         children: [
@@ -80,6 +87,7 @@ class _WeatherCardState extends State<WeatherCard>
                   },
                 ),
               ),
+              SizedBox(height: 30),
             ],
           ),
         ),

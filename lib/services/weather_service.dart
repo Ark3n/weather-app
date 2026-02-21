@@ -36,7 +36,7 @@ class WeatherService {
           dailyForecast.add(ForecastModel.fromJson(item));
         }
       }
-      return dailyForecast.take(3).toList();
+      return dailyForecast.take(5).toList();
     }
     throw Exception('Error');
   }
