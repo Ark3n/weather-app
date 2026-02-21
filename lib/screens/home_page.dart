@@ -17,7 +17,7 @@ class _HomePageState extends State<HomePage> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      context.read<WeatherProvider>().fetchWeather('Atyrau');
+      context.read<WeatherProvider>().fetchWeather('Almaty');
     });
   }
 
